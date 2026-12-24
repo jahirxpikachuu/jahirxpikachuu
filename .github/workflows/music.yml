@@ -1,0 +1,32 @@
+name: music cards
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: music
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the current cards
+        run: |
+          mkdir cards
+          if git fetch --depth=1 origin cards; then git archive FETCH_HEAD | tar -x -C cards; fi
+      - name: Draw the cards
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: node scripts/update.mjs cards
+      - name: Save them on the cards branch
+        run: |
+          cd cards
+          [ -n "$(ls -A)" ] || exit 0
+          git init -q -b cards
+          git add -A
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update music cards'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" cards

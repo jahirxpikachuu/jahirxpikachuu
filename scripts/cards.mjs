@@ -1,0 +1,19 @@
+// Draws the music strip (two cards) from song data. Run directly to make the sample cards.
+import fs from 'fs';import {C,fontCss} from './draw.mjs';
+const here=new URL('.',import.meta.url).pathname.replaceAll('%20',' '),W=412,H=196;
+const icon=fs.readFileSync(here+'spotify-icon.txt','utf8').trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const width=(s,z)=>[...s].reduce((n,c)=>n+(/[\u1100-\uffff]/.test(c)?1:/[A-ZMWmw@]/.test(c)?.74:/[iljtf.,'! ]/.test(c)?.38:.58),0)*z;
+const fit=(s,z,max)=>{if(width(s,z)<=max)return esc(s);let a=[...s];while(a.length&&width(a.join('')+'…',z)>max)a.pop();return esc(a.join('').trimEnd()+'…')};
+const frame=(title,label,body,css='')=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><style>${fontCss}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><g shape-rendering="crispEdges"><path fill="${C.rule}" d="M4 0h${W-8}v4h4v${H-8}h-4v4h-${W-8}v-4h-4v-${H-8}h4z"/><path fill="${C.sky0}" d="M4 4h${W-8}v${H-8}h-${W-8}z"/></g><text x="22" y="36" font-size="17" fill="${C.muted}">${title}</text><g fill="#1ed760"><path transform="translate(${W-104} 19) scale(.92)" d="${icon}"/><text x="${W-76}" y="36" font-size="16" style="font-family:system-ui,sans-serif;font-weight:700">Spotify</text></g>${body}</svg>`;
+function lastPlayed(t){let bars='',n=26,seed=[...t.name+t.artist].reduce((a,c)=>(a*31+c.codePointAt(0))%2147483647,7)||7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const h=2+Math.floor(r()*r()*2+Math.abs(Math.sin(i*.55+r()))*5),x=22+i*14.2|0;let d='';for(let k=0;k<h;k++)d+=`M${x} ${H-22-k*8}h10v6h-10z`;bars+=`<g class="e" style="animation-duration:${(1.1+r()*1.5).toFixed(2)}s;animation-delay:-${(r()*2).toFixed(2)}s"><path fill="${i%5==2?C.cream:i%3?C.lamp:'#d9843f'}" d="${d}"/></g>`}
+ return frame('Last played',`Last played on Spotify: ${t.name} by ${t.artist}`,`<text x="22" y="74" font-size="27" fill="${C.ink}">${fit(t.name,27,365)}</text><text x="22" y="99" font-size="18" fill="${C.muted}">${fit(t.artist,18,365)}</text><clipPath id="c"><path d="M20 112h372v66h-372z"/></clipPath><g clip-path="url(#c)" shape-rendering="crispEdges">${bars}</g>`,`.e{animation:e 2s infinite alternate steps(4)}@keyframes e{to{transform:translateY(32px)}}`)}
+function onRepeat(list){return frame('On repeat this month','On repeat this month on Spotify: '+list.map(t=>`${t.name} by ${t.artist}`).join(', '),list.slice(0,3).map((t,i)=>{const y=70+i*42;return`<path shape-rendering="crispEdges" fill="${[C.lamp,'#d9843f','#8f5060'][i]}" d="M22 ${y-15}h6v32h-6z"/><text x="42" y="${y}" font-size="20" fill="${C.ink}">${fit(t.name,20,345)}</text><text x="42" y="${y+17}" font-size="17" fill="${C.muted}">${fit(t.artist,17,345)}</text>`}).join(''))}
+// Side by side on computers, stacked on phones.
+export function save(dir,{last,top}){if(!last||!top.length)return false;
+ const a=lastPlayed(last),b=onRepeat(top),inner=c=>c.replace(/^<svg[^>]*>|<\/svg>$/g,'').replace(/<style>[\s\S]*?<\/style>/,''),css=a.match(/<style>[\s\S]*?<\/style>/)[0];
+ const label=esc(`Last played on Spotify: ${last.name} by ${last.artist}. On repeat this month: ${top.map(t=>`${t.name} by ${t.artist}`).join(', ')}`);
+ const strip=(file,w,h,x,y)=>fs.writeFileSync(dir+'/'+file,`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${css}${inner(a)}<g transform="translate(${x} ${y})">${inner(b)}</g></svg>`);
+ strip('music.svg',W*2+22,H,W+22,0);strip('music-phone.svg',W,H*2+12,0,H+12);return true}
+if(process.argv[1]?.endsWith('cards.mjs'))save(process.argv[2]||here+'../assets',{last:{name:'Your last song',artist:'Artist name'},top:[1,2,3].map(i=>({name:`Your top song no. ${i}`,artist:'Artist name'}))});
