@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Get the current cards
         run: |
           mkdir cards
@@ -21,7 +21,7 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
-        run: node scripts/update.mjs cards
+        run: node scripts/update.mjs cards README.md
       - name: Save them on the cards branch
         run: |
           cd cards
@@ -30,3 +30,11 @@ jobs:
           git add -A
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Update music cards'
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" cards
+      - name: Point the links at the new songs
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Update song links' README.md
+          git pull -q --rebase
+          git push -q

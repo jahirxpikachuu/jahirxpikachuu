@@ -1,6 +1,8 @@
 <a href="https://jahirxpikachuu.github.io"><picture><source media="(max-width: 600px)" srcset="assets/banner-phone.svg"><img src="assets/banner.svg" width="100%" alt="Ahmed Jahir, written in light over Budapest at night, with the Chain Bridge, Buda Castle and Parliament"></picture></a>
 
+<!-- songs -->
 <picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/jahirxpikachuu/jahirxpikachuu/cards/music-phone.svg"><img src="https://raw.githubusercontent.com/jahirxpikachuu/jahirxpikachuu/cards/music.svg" width="100%" alt="The last song I played on Spotify, and my three most played songs this month"></picture>
+<!-- /songs -->
 
 <p align="center">
 <a href="https://jahirxpikachuu.github.io"><img src="assets/button-portfolio.svg" height="48" alt="Walk through my portfolio"></a>

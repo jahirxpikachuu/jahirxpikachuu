@@ -1,7 +1,7 @@
 // Connects your Spotify. Run it yourself, now and about every six months: node scripts/connect.mjs
-import http from 'http';import{fileURLToPath}from'url';import crypto from 'crypto';import{execFileSync,spawnSync,spawn}from'child_process';
-import{ACCOUNTS,token,songs}from'./spotify.mjs';import{save}from'./cards.mjs';
-const REPO='jahirxpikachuu/jahirxpikachuu',BACK='http://127.0.0.1:8888/callback',assets=new URL('../assets/',import.meta.url);
+import http from 'http';import crypto from 'crypto';import{execFileSync,spawnSync,spawn}from'child_process';
+import{ACCOUNTS,token,songs}from'./spotify.mjs';
+const REPO='jahirxpikachuu/jahirxpikachuu',BACK='http://127.0.0.1:8888/callback';
 const stop=m=>{console.error('\n'+m);process.exit(1)};
 // Reads one line. Hidden answers show a star per character, so you can see that the paste arrived.
 const read=(q,hide)=>new Promise(r=>{const i=process.stdin;let v='';process.stdout.write(q);i.setRawMode?.(true);i.setEncoding('utf8');i.resume();
@@ -26,6 +26,5 @@ try{
   const t=await token(id,secret,{grant_type:'authorization_code',code,redirect_uri:BACK});
   const s=await songs(t.access_token);
   for(const[n,v]of Object.entries({SPOTIFY_CLIENT_ID:id,SPOTIFY_CLIENT_SECRET:secret,SPOTIFY_REFRESH_TOKEN:t.refresh_token}))execFileSync('gh',['secret','set',n,'-R',REPO],{input:v,stdio:['pipe','ignore','inherit']});
-  save(fileURLToPath(assets),s);
   console.log(`\nDone. Spotify is connected and the keys are saved as GitHub secrets.\nLast played: ${s.last?`${s.last.name}, ${s.last.artist}`:'nothing yet'}\nTop this month: ${s.top.map(x=>x.name).join(' / ')||'nothing yet'}\n\nGo back to Claude and say: connected`);process.exit(0)
 }catch(e){stop(e.code==='invalid_client'?'Spotify rejected the keys. Copy both again and rerun the command.':e.code===403?'Spotify refused access. Check that Premium is active on the account that owns the app.':e.message)}
