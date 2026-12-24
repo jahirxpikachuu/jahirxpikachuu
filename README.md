@@ -10,11 +10,13 @@
 <a href="https://linkedin.com/in/ahmed-jahir-abbb46339"><img src="assets/button-linkedin.svg" height="48" alt="LinkedIn"></a>
 </p>
 
-<picture><source media="(max-width: 1011px)" srcset="assets/portrait-phone.svg"><img src="assets/portrait.svg" align="left" alt="Pixel art portrait of Jahir by a lake at sunrise"></picture>
+<picture><source media="(max-width: 1011px)" srcset="assets/portrait-phone.svg"><source media="(min-width: 1160px)" srcset="assets/portrait-wide.svg"><img src="assets/portrait.svg" align="left" alt="Pixel art portrait of Jahir by a lake at sunrise"></picture>
 
 ### Hi, I'm Jahir. I listen first, then I build.
 
-I study Computer Engineering at BME in Budapest and work at a hotel front desk. Before that, I hosted at a restaurant on the Danube. That's where I learned I like people as much as code.
+I study Computer Engineering at BME in Budapest.
+
+I also work at a hotel front desk, and before that I hosted at a restaurant on the Danube. That's where I learned I like people as much as code.
 
 I'm looking for a **part-time IT internship in Budapest from autumn 2027**.
 
