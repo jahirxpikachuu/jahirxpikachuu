@@ -26,6 +26,7 @@ I'm looking for a **part-time IT internship in Budapest from autumn 2027**.
 
 | Project | What it does, and why |
 | :-- | :-- |
+| **[Orbit](https://github.com/jahirxpikachuu/orbit)**<br>December 2026, on my own with AI tools | My day, studies, work and money in one app. I wanted all of it in one place, and now anyone can run their own private copy, for free. |
 | **[Liftledger](https://github.com/jahirxpikachuu/liftledger)**<br>December 2026, on my own with AI tools | A gym log that shows whether you're getting stronger. Other apps hid exercises behind a paywall, so this one has 1,212, all free. [Open the app](https://jahirxpikachuu.github.io/liftledger/) |
 | **[Atlas Sentinel](https://github.com/relahi007/Atlas-Sentinel)**<br>April 2026, hackathon team | A shipping route closes: five AI agents work out which ships are at risk and what to do. We built it to go past the alert and suggest a plan. It runs on made-up shipments. |
 | **[VetoProxy](https://github.com/jahirxpikachuu/vetoproxy)**<br>March 2026, BME HackNight, team of four | Reads a company's shareholder ballot and suggests each vote from your rules. AI reads but never votes: fixed rules decide, and unclear cases go to a person. |
